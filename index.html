@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Merry-Go-Round Picker</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Merry-Go-Round Random Picker 🎡</h1>
+<button onclick="pick()">Pick Next</button>
+
+<div id="result"></div>
+
+<script>
+const members = [
+"ANNE KOSKEI",
+"CAROLINE MUTINDA",
+"CAROLINE NDUKU",
+"COLLINS KIPTOO",
+"ELIJAH OMONDI",
+"EVERLYNE SURONEY",
+"KENNEDY MUTUNGA",
+"ROBI RICHARD",
+"SUDI DORCAS",
+"YVONNE NASIMIYU",
+"KELVIN OPIYO"
+];
+
+let numbers = Array.from({length: 11}, (_, i) => i + 1);
+
+function pick() {
+  if (members.length === 0) {
+    document.getElementById("result").innerText = "All members have been assigned!";
+    return;
+  }
+
+  const mIndex = Math.floor(Math.random() * members.length);
+  const nIndex = Math.floor(Math.random() * numbers.length);
+
+  const member = members.splice(mIndex, 1)[0];
+  const number = numbers.splice(nIndex, 1)[0];
+
+  document.getElementById("result").innerText =
+    `${member} → Number ${number}`;
+}
+</script>
+
+</body>
+</html>
